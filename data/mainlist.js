@@ -1,7 +1,7 @@
 window.MAIN_LIST = [
     {
         name: "YOUR BEST NIGHTMARE nerfed",
-        id: "150828078",
+        id: "150717729",
         creator: "Legendary",
         verifier: null,
         victors: [],
