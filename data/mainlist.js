@@ -1,6 +1,6 @@
 window.MAIN_LIST = [
     {
-        name: "in dev ybf2 nerfed",
+        name: "YOUR BEST NIGHTMARE nerfed",
         id: "150828078",
         creator: "Legendary",
         verifier: null,
