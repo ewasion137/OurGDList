@@ -1,7 +1,7 @@
 window.MAIN_LIST = [
     {
         name: "in dev ybf2 nerfed",
-        id: "Unknown",
+        id: "150828078",
         creator: "Legendary",
         verifier: null,
         victors: [],
@@ -12,14 +12,13 @@ window.MAIN_LIST = [
     },
 
     {
-        name: "BEVLYNOUS",
+        name: "BEVLYNOUS nerfed",
         id: "151873353",
         creator: "ewasion",
         verifier: "ewasion",
         victors: [],
         points: 980,
         skip: true,
-        thumb: "thumb/Bevlynous.mp4",
         attempts: 2112,
     },
     {
@@ -29,7 +28,6 @@ window.MAIN_LIST = [
         verifier: "ewasion",
         victors: [],
         points: 950,
-        thumb: "thumb/My Plague.png",
         attempts: 1242,
     },
     {
@@ -40,7 +38,6 @@ window.MAIN_LIST = [
         victors: [],
         best: { player: "Legendary", percent: 99 },
         points: 900,
-        thumb: "thumb/Portalhaus.mp4",
         attempts: "Unknown",
     },
     {

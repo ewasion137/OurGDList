@@ -3,19 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lists | Private GD List</title>
+  <title>Lists | Ewasion List</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="page.css">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="index.html" class="brand">
-        <span class="glacier-prism" aria-hidden="true"></span>
-        <span>EWASION LIST</span>
-      </a>
+      <a href="index.html" class="brand">EWASION LIST</a>
       <nav class="nav">
         <a href="index.html">Home</a>
         <a href="list.html#main" data-nav="main">Main Top</a>
@@ -25,7 +22,6 @@
         <a href="list.html#beaten" data-nav="beaten">Beaten</a>
         <a href="roulette.html">Roulette</a>
       </nav>
-      <button type="button" class="mode-toggle" id="render-toggle">3D: PS1</button>
     </div>
   </header>
 
@@ -35,12 +31,12 @@
         <h1 id="list-title">Main Top</h1>
         <p id="list-subtitle">Сортировка по убыванию баллов (0 - 1,000)</p>
       </div>
-      <div class="tabs" id="list-tabs" style="margin-bottom: 0;">
-        <button class="tab-btn" data-tab="main">Main Top</button>
-        <button class="tab-btn" data-tab="zoink">Zoink Skill</button>
-        <button class="tab-btn" data-tab="impossible">Impossible</button>
-        <button class="tab-btn" data-tab="unfinished">Unfinished</button>
-        <button class="tab-btn" data-tab="beaten">Beaten by Us</button>
+      <div class="tabs" id="list-tabs">
+        <button type="button" class="tab-btn" data-tab="main">Main Top</button>
+        <button type="button" class="tab-btn" data-tab="zoink">Zoink Skill</button>
+        <button type="button" class="tab-btn" data-tab="impossible">Impossible</button>
+        <button type="button" class="tab-btn" data-tab="unfinished">Unfinished</button>
+        <button type="button" class="tab-btn" data-tab="beaten">Beaten by Us</button>
       </div>
     </div>
 
@@ -49,7 +45,7 @@
       <div class="tier-filters" id="tier-filters"></div>
     </div>
 
-    <div id="list-container" class="ill-list"></div>
+    <div id="list-container" class="level-list"></div>
   </main>
 
   <script src="data/mainlist.js"></script>

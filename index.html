@@ -3,19 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Private GD List</title>
+  <title>Ewasion List | Private GD List</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="page.css">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="index.html" class="brand">
-        <span class="glacier-prism" aria-hidden="true"></span>
-        <span>EWASION LIST</span>
-      </a>
+      <a href="index.html" class="brand">EWASION LIST</a>
       <nav class="nav">
         <a href="index.html" class="active">Home</a>
         <a href="list.html#main">Main Top</a>
@@ -25,7 +22,6 @@
         <a href="list.html#beaten">Beaten</a>
         <a href="roulette.html">Roulette</a>
       </nav>
-      <button type="button" class="mode-toggle" id="render-toggle">3D: PS1</button>
     </div>
   </header>
 
@@ -36,15 +32,14 @@
         <p>Закрытый лист уровней, правила верификации и общий рейтинг игроков</p>
       </div>
       <div class="head-actions">
-        <button type="button" class="btn" data-popup-note="rules">Памятка</button>
         <a href="list.html#main" class="btn btn-primary">Открыть списки</a>
       </div>
     </div>
 
-    <div class="card" style="margin-bottom: 18px;">
-      <div class="card-title">
+    <section class="panel" style="margin-bottom: 16px;">
+      <div class="panel-head">
         <span>Allowed Creators</span>
-        <span class="range-tag">Friends Only</span>
+        <span class="meta-label">Friends Only</span>
       </div>
       <div class="creators-row">
         <button type="button" class="pill pill-btn" data-player-card="Miles_Fur">Miles_Fur</button>
@@ -57,49 +52,50 @@
         Правило 1: длинное или пустое начало уровня без геймплея можно скипать через Speedhack, Noclip или Startpos, если вы стабильно проходите его 5 раз подряд. Noclip обязательно выключается сразу после конца секции (пример: Bevlynous, Nine Sonic).<br>
         Правило 3: предлагать и верифицировать уровни могут только друзья ewasion.
       </p>
-    </div>
+    </section>
 
     <div class="grid-3">
-      <div class="card">
-        <div class="card-title">
+      <section class="panel">
+        <div class="panel-head">
           <span>Main Top</span>
-          <span class="range-tag">0 - 1,000 pts</span>
+          <span class="meta-label">0 - 1,000 pts</span>
         </div>
         <ul class="rules-list">
           <li>Верификация минимум 0-60% уровня без читов.</li>
           <li>Уровень длиннее 5 секунд.</li>
           <li>Запрещены челленджи короче нормы и альт-спам быстрее 14 CPS.</li>
         </ul>
-      </div>
+      </section>
 
-      <div class="card">
-        <div class="card-title">
+      <section class="panel">
+        <div class="panel-head">
           <span>Zoink Skill Top</span>
-          <span class="range-tag">1,000 - 10,000 pts</span>
+          <span class="meta-label">1,000 - 10,000 pts</span>
         </div>
         <ul class="rules-list">
           <li>Может быть не верифицирован, но нужен записанный макрос прохождения.</li>
           <li>Проходимость без смены TPS.</li>
           <li>Без спама быстрее 16 CPS.</li>
         </ul>
-      </div>
+      </section>
 
-      <div class="card">
-        <div class="card-title">
+      <section class="panel">
+        <div class="panel-head">
           <span>Impossible Top</span>
-          <span class="range-tag">10,000 - 100,000 pts</span>
+          <span class="meta-label">10,000 - 100,000 pts</span>
         </div>
         <ul class="rules-list">
           <li>Лимит до 6000 TPS включительно.</li>
           <li>Обязателен записанный макрос полного прохождения.</li>
         </ul>
-      </div>
+      </section>
     </div>
 
     <div class="section-bar">
-      <span class="section-title">Players Leaderboard</span>
-      <button type="button" class="range-tag range-btn" data-popup-note="leaderboard">Клик по игроку: статистика</button>
+      <h2>Players Leaderboard</h2>
+      <span class="muted">Клик по игроку открывает список его прохождений</span>
     </div>
+
     <div class="table-wrap">
       <table>
         <thead>

@@ -3,19 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Roulette | Private GD List</title>
+  <title>Roulette | Ewasion List</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="page.css">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="index.html" class="brand">
-        <span class="glacier-prism" aria-hidden="true"></span>
-        <span>EWASION LIST</span>
-      </a>
+      <a href="index.html" class="brand">EWASION LIST</a>
       <nav class="nav">
         <a href="index.html">Home</a>
         <a href="list.html#main">Main Top</a>
@@ -25,7 +22,6 @@
         <a href="list.html#beaten">Beaten</a>
         <a href="roulette.html" class="active">Roulette</a>
       </nav>
-      <button type="button" class="mode-toggle" id="render-toggle">3D: PS1</button>
     </div>
   </header>
 
@@ -42,19 +38,19 @@
           <option value="beaten">Beaten by Us</option>
           <option value="all">Main + Beaten</option>
         </select>
-        <button id="r-start" class="btn btn-primary">Новый забег</button>
+        <button type="button" id="r-start" class="btn btn-primary">Новый забег</button>
       </div>
     </div>
 
     <div class="roulette-box">
       <div class="r-current" id="r-stage"></div>
-      <div class="card">
-        <div class="card-title">
+      <section class="panel">
+        <div class="panel-head">
           <span>История забега</span>
-          <span id="r-score" class="range-tag">Score: 0</span>
+          <span id="r-score" class="meta-label">Score: 0</span>
         </div>
         <ul class="r-log" id="r-log"></ul>
-      </div>
+      </section>
     </div>
   </main>
 
