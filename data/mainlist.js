@@ -8,9 +8,9 @@ window.MAIN_LIST = [
         best: { player: "Legendary", percent: 70 },
         points: 1000,
         attempts: "3800",
+        precisionCount: "53.09",
         skip: true,
     },
-
     {
         name: "BEVLYNOUS nerfed",
         id: "151873353",
@@ -20,6 +20,7 @@ window.MAIN_LIST = [
         points: 980,
         skip: true,
         attempts: 2112,
+        precisionCount: "62.45",
     },
     {
         name: "My Plague",
@@ -29,6 +30,7 @@ window.MAIN_LIST = [
         victors: [],
         points: 950,
         attempts: 1242,
+        precisionCount: "61.31",
     },
     {
         name: "Portalhaus",
@@ -39,6 +41,7 @@ window.MAIN_LIST = [
         best: { player: "Legendary", percent: 99 },
         points: 900,
         attempts: "Unknown",
+        precisionCount: "33.39",
     },
     {
         name: "le heil",
@@ -48,6 +51,7 @@ window.MAIN_LIST = [
         victors: [],
         points: 860,
         attempts: "Unknown",
+        precisionCount: "50.95",
     },
     {
         name: "le heil 2",

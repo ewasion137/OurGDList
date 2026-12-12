@@ -42,6 +42,12 @@ function formatAttempts(val) {
   return typeof val === "number" ? val.toLocaleString("en-US") : String(val);
 }
 
+function formatPrecision(lvl) {
+  const val = lvl.precisionCount ?? lvl.precision_count ?? lvl.precision;
+  if (val === null || val === undefined || val === "") return "";
+  return typeof val === "number" ? val.toLocaleString("en-US") : String(val);
+}
+
 function idButtonHtml(id) {
   if (!id) return `<span class="tag-pill">ID: TBA</span>`;
   return `<button class="id-btn" type="button" data-copy="${esc(id)}">ID: ${esc(id)}</button>`;
@@ -91,137 +97,89 @@ function buildBgCandidates(lvl) {
 }
 
 function loadFirstThumb(thumbBox, candidates, altText) {
-    let idx = 0;
+  let idx = 0;
 
-    function tryNext() {
-        if (idx >= candidates.length) {
-            thumbBox.hidden = true;
-            return;
-        }
-        const src = candidates[idx++];
-        const img = new Image();
-        img.alt = altText;
-        img.addEventListener(
-            "load",
-            () => {
-                thumbBox.replaceChildren(img);
-                thumbBox.hidden = false;
-            },
-            { once: true },
-        );
-        img.addEventListener("error", tryNext, { once: true });
-        img.src = src;
+  function tryNext() {
+    if (idx >= candidates.length) {
+      thumbBox.hidden = true;
+      return;
     }
+    const src = candidates[idx++];
+    const img = new Image();
+    img.alt = altText;
+    img.addEventListener(
+      "load",
+      () => {
+        thumbBox.replaceChildren(img);
+        thumbBox.hidden = false;
+      },
+      { once: true }
+    );
+    img.addEventListener("error", tryNext, { once: true });
+    img.src = src;
+  }
 
-    tryNext();
+  tryNext();
 }
 
 function loadFirstBg(bgBox, candidates) {
-    let idx = 0;
+  let idx = 0;
 
-    function tryNext() {
-        if (idx >= candidates.length) {
-            bgBox.remove();
-            return;
-        }
-        const src = candidates[idx++];
-        const isVideo = VIDEO_EXT_RE.test(src);
-
-        if (isVideo) {
-            const video = document.createElement("video");
-            video.className = "card-bg-media";
-            video.autoplay = true;
-            video.loop = true;
-            video.muted = true;
-            video.playsInline = true;
-            video.preload = "metadata";
-            video.addEventListener(
-                "loadeddata",
-                () => {
-                    const scrim = bgBox.querySelector(".card-bg-scrim");
-                    bgBox.insertBefore(video, scrim);
-                },
-                { once: true },
-            );
-            video.addEventListener("error", tryNext, { once: true });
-            video.src = src;
-        } else {
-            const img = new Image();
-            img.className = "card-bg-media";
-            img.alt = "";
-            img.addEventListener(
-                "load",
-                () => {
-                    const scrim = bgBox.querySelector(".card-bg-scrim");
-                    bgBox.insertBefore(img, scrim);
-                },
-                { once: true },
-            );
-            img.addEventListener("error", tryNext, { once: true });
-            img.src = src;
-        }
+  function tryNext() {
+    if (idx >= candidates.length) {
+      bgBox.remove();
+      return;
     }
+    const src = candidates[idx++];
+    const isVideo = VIDEO_EXT_RE.test(src);
+    const scrim = bgBox.querySelector(".card-bg-scrim");
 
-    tryNext();
+    if (isVideo) {
+      const video = document.createElement("video");
+      video.className = "card-bg-media";
+      video.autoplay = true;
+      video.loop = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = "auto";
+      video.style.opacity = "0";
+      bgBox.insertBefore(video, scrim);
+
+      video.addEventListener(
+        "loadeddata",
+        () => {
+          video.style.opacity = "";
+        },
+        { once: true }
+      );
+      video.addEventListener(
+        "error",
+        () => {
+          video.remove();
+          tryNext();
+        },
+        { once: true }
+      );
+      video.src = src;
+    } else {
+      const img = new Image();
+      img.className = "card-bg-media";
+      img.alt = "";
+      img.addEventListener(
+        "load",
+        () => {
+          bgBox.insertBefore(img, scrim);
+        },
+        { once: true }
+      );
+      img.addEventListener("error", tryNext, { once: true });
+      img.src = src;
+    }
+  }
+
+  tryNext();
 }
 
-function loadFirstBg(bgBox, candidates) {
-    let idx = 0;
-
-    function tryNext() {
-        if (idx >= candidates.length) {
-            bgBox.remove();
-            return;
-        }
-        const src = candidates[idx++];
-        const isVideo = VIDEO_EXT_RE.test(src);
-        const scrim = bgBox.querySelector(".card-bg-scrim");
-
-        if (isVideo) {
-            const video = document.createElement("video");
-            video.className = "card-bg-media";
-            video.autoplay = true;
-            video.loop = true;
-            video.muted = true;
-            video.playsInline = true;
-            video.preload = "auto";
-            video.style.opacity = "0";
-            bgBox.insertBefore(video, scrim);
-
-            video.addEventListener(
-                "loadeddata",
-                () => {
-                    video.style.opacity = "";
-                },
-                { once: true },
-            );
-            video.addEventListener(
-                "error",
-                () => {
-                    video.remove();
-                    tryNext();
-                },
-                { once: true },
-            );
-            video.src = src;
-        } else {
-            const img = new Image();
-            img.className = "card-bg-media";
-            img.alt = "";
-            img.addEventListener(
-                "load",
-                () => {
-                    bgBox.insertBefore(img, scrim);
-                },
-                { once: true },
-            );
-            img.addEventListener("error", tryNext, { once: true });
-            img.src = src;
-        }
-    }
-
-    tryNext();
-}
 function attachCardMedia(containerEl, itemsByKey) {
   containerEl.querySelectorAll("[data-media-key]").forEach((el) => {
     const key = el.getAttribute("data-media-key");
@@ -610,11 +568,13 @@ function initListPage() {
         const victorsText = Array.isArray(lvl.victors) && lvl.victors.length ? lvl.victors.join(", ") : "None";
         const attText = lvl.rank <= 5 ? formatAttempts(lvl.attempts) : "";
         const attHolder = lvl.verifier || (lvl.best && lvl.best.player) || "";
+        const precText = formatPrecision(lvl);
 
         const tags = [
           `<button type="button" class="tag-pill tier-btn tag-${lvl.tier}" data-tier-jump="${lvl.tier}">${lvl.tier}</button>`,
           lvl.skip ? `<span class="tag-pill tag-skip">Skip Allowed</span>` : "",
           attText ? `<span class="tag-pill tag-att">Attempts: ${esc(attText)}</span>` : "",
+          precText ? `<span class="tag-pill tag-att">Precision: ${esc(precText)}</span>` : "",
           Array.isArray(lvl.victors) && lvl.victors.length ? `<span class="tag-pill">Victors: ${esc(victorsText)}</span>` : ""
         ].join("");
 
@@ -622,6 +582,7 @@ function initListPage() {
           <div class="detail-item"><span class="detail-label">Verifier</span><span>${esc(lvl.verifier || "Unverified")}</span></div>
           <div class="detail-item"><span class="detail-label">Victors</span><span>${esc(victorsText)}</span></div>
           ${attText ? `<div class="detail-item"><span class="detail-label">Verifier Attempts</span><span>${esc(attText)}${attHolder ? ` (${esc(attHolder)})` : ""}</span></div>` : ""}
+          ${precText ? `<div class="detail-item"><span class="detail-label">Precision Count</span><span>${esc(precText)}</span></div>` : ""}
           <div class="detail-item"><span class="detail-label">Rule 1 Skip</span><span>${lvl.skip ? "Allowed" : "No"}</span></div>
           ${lvl.video ? `<div class="detail-item"><span class="detail-label">Video</span><a href="${esc(lvl.video)}" target="_blank" rel="noopener noreferrer">Watch</a></div>` : ""}
         `;
@@ -661,17 +622,20 @@ function initListPage() {
         const wrText = lvl.best ? `WR: ${lvl.best.percent}% (${lvl.best.player})` : "No progress";
         const attText = lvl.rank <= 5 ? formatAttempts(lvl.attempts) : "";
         const attHolder = (lvl.best && lvl.best.player) || "";
+        const precText = formatPrecision(lvl);
 
         const tags = [
           `<span class="tag-pill">Standard TPS</span>`,
           `<span class="tag-pill">&le; 16 CPS</span>`,
           attText ? `<span class="tag-pill tag-att">Attempts: ${esc(attText)}</span>` : "",
+          precText ? `<span class="tag-pill tag-att">Precision: ${esc(precText)}</span>` : "",
           lvl.skip ? `<span class="tag-pill tag-skip">Skip Allowed</span>` : ""
         ].join("");
 
         const details = `
           <div class="detail-item"><span class="detail-label">Best Run</span><span>${esc(wrText)}</span></div>
           ${attText ? `<div class="detail-item"><span class="detail-label">Attempts</span><span>${esc(attText)}${attHolder ? ` (${esc(attHolder)})` : ""}</span></div>` : ""}
+          ${precText ? `<div class="detail-item"><span class="detail-label">Precision Count</span><span>${esc(precText)}</span></div>` : ""}
           <div class="detail-item"><span class="detail-label">Rule 1 Skip</span><span>${lvl.skip ? "Allowed" : "No"}</span></div>
           ${lvl.video ? `<div class="detail-item"><span class="detail-label">Macro / Video</span><a href="${esc(lvl.video)}" target="_blank" rel="noopener noreferrer">Watch</a></div>` : ""}
         `;
@@ -708,13 +672,16 @@ function initListPage() {
         const key = `impos_${lvl.rank}`;
         mediaMap.set(key, lvl);
         const tpsText = lvl.tps ? `${lvl.tps} TPS` : "Macro";
+        const precText = formatPrecision(lvl);
         const tags = [
           `<span class="tag-pill">&le; 6000 TPS</span>`,
-          `<span class="tag-pill">Macro Verified</span>`
+          `<span class="tag-pill">Macro Verified</span>`,
+          precText ? `<span class="tag-pill tag-att">Precision: ${esc(precText)}</span>` : ""
         ].join("");
 
         const details = `
           <div class="detail-item"><span class="detail-label">TPS</span><span>${esc(tpsText)}</span></div>
+          ${precText ? `<div class="detail-item"><span class="detail-label">Precision Count</span><span>${esc(precText)}</span></div>` : ""}
           ${lvl.video ? `<div class="detail-item"><span class="detail-label">Macro</span><a href="${esc(lvl.video)}" target="_blank" rel="noopener noreferrer">Watch</a></div>` : ""}
         `;
 
@@ -755,11 +722,13 @@ function initListPage() {
           ? `Verifying: ${holder} (${lvl.percent || 0}%)`
           : `Building (${holder})`;
         const rightTop = isVerifying ? `${lvl.percent || 0}%` : "BUILDING";
-        const attText = lvl.rank <= 5 ? formatAttempts(lvl.attempts) : "";
+        const attText = formatAttempts(lvl.attempts);
+        const precText = formatPrecision(lvl);
 
         const tags = [
           `<span class="tag-pill ${isVerifying ? "tag-verifying" : "tag-building"}">${esc(lvl.status || "Building")}</span>`,
           attText ? `<span class="tag-pill tag-att">Attempts: ${esc(attText)}</span>` : "",
+          precText ? `<span class="tag-pill tag-att">Precision: ${esc(precText)}</span>` : "",
           `<span class="tag-pill">Unfinished</span>`
         ].join("");
 
@@ -768,6 +737,7 @@ function initListPage() {
           <div class="detail-item"><span class="detail-label">${isVerifying ? "Verifier" : "Builder"}</span><span>${esc(holder)}</span></div>
           ${isVerifying ? `<div class="detail-item"><span class="detail-label">Progress</span><span>${lvl.percent || 0}%</span></div>` : ""}
           ${attText ? `<div class="detail-item"><span class="detail-label">Verifier Attempts</span><span>${esc(attText)} (${esc(holder)})</span></div>` : ""}
+          ${precText ? `<div class="detail-item"><span class="detail-label">Precision Count</span><span>${esc(precText)}</span></div>` : ""}
           ${lvl.video ? `<div class="detail-item"><span class="detail-label">Preview</span><a href="${esc(lvl.video)}" target="_blank" rel="noopener noreferrer">Watch</a></div>` : ""}
         `;
 
@@ -809,6 +779,8 @@ function initListPage() {
             return `<span class="tag-pill tag-att">${esc(player)}: ${esc(text)}${suffix}</span>`;
           }).join("")
         : "";
+      const precText = formatPrecision(lvl);
+      const precPill = precText ? `<span class="tag-pill tag-att">Precision: ${esc(precText)}</span>` : "";
 
       return `
         <article class="level-card" data-media-key="${esc(key)}">
@@ -824,7 +796,7 @@ function initListPage() {
                 <span class="wr-badge verified">${esc(DIFF_LABELS[lvl.diff] || lvl.diff)}</span>
               </div>
               <div class="card-creator">Beaten by: ${esc((lvl.victors || []).join(", "))}</div>
-              ${attPills ? `<div class="card-tags">${attPills}</div>` : ""}
+              ${(attPills || precPill) ? `<div class="card-tags">${attPills}${precPill}</div>` : ""}
             </div>
             <div class="card-right">
               ${idButtonHtml(lvl.id)}
